@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/cv_scanner?useUnicode=true&characterEncoding=utf8
+    username: cv_scanner_user
+    password: changeme
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate           # Flyway manages schema
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+app:
+  keywordCacheTtlSeconds: 60
+  uploadMaxSizeMb: 10
